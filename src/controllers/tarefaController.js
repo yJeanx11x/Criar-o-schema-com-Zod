@@ -1,25 +1,17 @@
-const tarefaSchema=require("../schemas/tarefaSchema")
+const tarefaSchema = require("../schemas/tarefaSchema")
 
-function criarTarefa(req,res){
-const {nome,titulo,descricao,concluido}=req.body
+function criarTarefa(req, res) {
 
     try {
-        const criarTar={
-            nome:tarefaSchema.safeParse(nome),
-            titulo:tarefaSchema.safeParse(titulo),
-            descricao:tarefaSchema.safeParse(descricao),
-           concluido:tarefaSchema.safeParse(concluido),
+        const criarTarefa1 = tarefaSchema.safeParse(req.body)
 
-
-        }
-        tarefaSchema.parse(criarTar)
-        return res.status(201).json({message:"Tarefa Foi criada"})
+        return res.status(201).json({ message: "Tarefa Foi criada", dados: criarTarefa1 })
 
 
     } catch (error) {
-        return res.status(400).json({message:error.message})
+        return res.status(500).json({ error: error.message })
     }
 
 }
 
-module.exports=criarTarefa
+module.exports = { criarTarefa }
